@@ -128,12 +128,37 @@
     .footer-inner strong{color:var(--text)}
     .float-wa{position:fixed;right:20px;bottom:20px;z-index:6;background:var(--green);color:#052a14;font-weight:700;text-decoration:none;border-radius:3px;padding:13px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 28px rgba(0,0,0,.5)}
     .float-wa:hover{background:var(--green-dark);color:#fff}
+    /* ---------- personalizar: monte sua peça ---------- */
+    .builder{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-bottom:22px}
+    .builder-controls{display:flex;flex-direction:column;gap:20px}
+    .field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .field input[type=text],.field select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line-strong);border-radius:3px;color:var(--text);font:inherit;font-size:15px;padding:12px 14px}
+    .field input:focus,.field select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+    .field select option{background:var(--panel);color:var(--text)}
+    .pills{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.04);border:1px solid var(--line-strong);border-radius:2px;color:var(--muted);padding:9px 13px;cursor:pointer}
+    .pill:hover{color:var(--text);border-color:var(--blue)}
+    .pill.active{color:#fff;border-color:var(--blue);background:var(--blue-soft)}
+    .swatches{display:flex;flex-wrap:wrap;gap:10px}
+    .swatch{width:32px;height:32px;border-radius:50%;background:var(--sw);border:1px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
+    .swatch.active{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue)}
+    .field-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+    .field-note b{color:var(--text)}
+    .field-row{display:grid;grid-template-columns:auto 1fr 1fr;gap:16px}
+    .builder-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .preview-card{position:relative;border:1px solid var(--line-strong);border-radius:4px;background:linear-gradient(160deg,#f4f2ee,#ddd9d2);color:#14161a;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:hidden}
+    .preview-tag{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#14161a;background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.12);border-radius:2px;padding:6px 9px}
+    .preview-prod{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5b6068;margin-bottom:14px}
+    .preview-name{font-size:clamp(38px,4.5vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.05;word-break:break-word;max-width:100%}
+    .preview-meta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5b6068;margin-top:16px}
     @media (max-width:860px){
       .hero{grid-template-columns:1fr;padding:56px 0 64px;gap:36px}
       .grid{grid-template-columns:1fr 1fr}
       .steps{grid-template-columns:1fr 1fr;border-top:0}
       .step{border-left:0;border-top:1px solid var(--line);padding-left:0}
       .two-col,.proof{grid-template-columns:1fr}
+      .builder{grid-template-columns:1fr}
+      .field-row{grid-template-columns:1fr}
       nav.main{display:none}
       section{padding:64px 0}
     }
@@ -255,8 +280,78 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Feito para você · Sob encomenda</p>
-          <h2 id="personalizar-titulo">Personalize. Do seu jeito.</h2>
-          <p class="muted">Escolha uma plaquinha, logo, chaveiro ou nome decorativo e personalize aqui. Cores, medidas e arte final são confirmadas antes da produção.</p>
+          <h2 id="personalizar-titulo">Monte a sua peça. Do seu jeito.</h2>
+          <p class="muted">Escolha o produto, digite o nome, escolha a cor e o tamanho — e peça pelo WhatsApp com tudo já preenchido. A arte final e o orçamento são confirmados antes da produção.</p>
+        </div>
+        <div class="builder">
+          <div class="panel builder-controls">
+            <div class="field">
+              <label>Produto</label>
+              <div class="pills" id="b-prod">
+                <button type="button" class="pill active" data-prod="Letreiro com nome">Letreiro com nome</button>
+                <button type="button" class="pill" data-prod="Chaveiro com nome">Chaveiro com nome</button>
+                <button type="button" class="pill" data-prod="Placa com logo">Placa com logo</button>
+                <button type="button" class="pill" data-prod="Quadro 3D">Quadro 3D</button>
+                <button type="button" class="pill" data-prod="Peça sob medida">Peça sob medida</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-nome">Nome ou texto principal</label>
+              <input id="b-nome" type="text" maxlength="42" placeholder="Ex.: Sophia, Eliana, sua marca..." autocomplete="off">
+            </div>
+            <div class="field">
+              <label>Cor</label>
+              <div class="swatches" id="b-cor">
+                <button type="button" class="swatch active" data-cor="Azul" data-hex="#2f7df6" style="--sw:#2f7df6" aria-label="Azul"></button>
+                <button type="button" class="swatch" data-cor="Rosa" data-hex="#e84393" style="--sw:#e84393" aria-label="Rosa"></button>
+                <button type="button" class="swatch" data-cor="Roxo" data-hex="#7c3aed" style="--sw:#7c3aed" aria-label="Roxo"></button>
+                <button type="button" class="swatch" data-cor="Verde" data-hex="#22a06b" style="--sw:#22a06b" aria-label="Verde"></button>
+                <button type="button" class="swatch" data-cor="Vermelho" data-hex="#e5484d" style="--sw:#e5484d" aria-label="Vermelho"></button>
+                <button type="button" class="swatch" data-cor="Dourado" data-hex="#c9a227" style="--sw:#c9a227" aria-label="Dourado"></button>
+                <button type="button" class="swatch" data-cor="Preto" data-hex="#17181c" style="--sw:#17181c" aria-label="Preto"></button>
+                <button type="button" class="swatch" data-cor="Branco" data-hex="#ffffff" style="--sw:#ffffff" aria-label="Branco"></button>
+              </div>
+              <p class="field-note">Cor selecionada: <b id="b-cor-nome">Azul</b></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Tamanho</label>
+                <div class="pills" id="b-tam">
+                  <button type="button" class="pill" data-tam="P">P</button>
+                  <button type="button" class="pill active" data-tam="M">M</button>
+                  <button type="button" class="pill" data-tam="G">G</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="b-ocasiao">Ocasião</label>
+                <select id="b-ocasiao">
+                  <option value="Presente" selected>Presente</option>
+                  <option value="Casa e decoração">Casa e decoração</option>
+                  <option value="Negócio">Negócio</option>
+                  <option value="Evento">Evento</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="b-estilo">Estilo</label>
+                <select id="b-estilo">
+                  <option value="Moderno" selected>Moderno</option>
+                  <option value="Elegante">Elegante</option>
+                  <option value="Alegre">Alegre</option>
+                </select>
+              </div>
+            </div>
+            <div class="builder-actions">
+              <button type="button" class="btn btn-ghost" id="b-sugerir">Sugerir combinação</button>
+              <a class="btn btn-green" id="b-wa" href="https://wa.me/5527998784657?text=Ol%C3%A1!%20Quero%20montar%20uma%20pe%C3%A7a%20na%20%C3%81guia%203D." target="_blank" rel="noopener noreferrer">Pedir no WhatsApp</a>
+            </div>
+            <p class="field-note" id="b-nota">Sem preço no site: o valor e o prazo saem no orçamento, antes da produção.</p>
+          </div>
+          <div class="preview-card" aria-live="polite">
+            <span class="preview-tag">Prévia</span>
+            <span class="preview-prod" id="pv-prod">Letreiro com nome</span>
+            <span class="preview-name" id="pv-nome">Seu nome aqui</span>
+            <span class="preview-meta" id="pv-meta">Cor Azul · Tamanho M · Presente · Moderno</span>
+          </div>
         </div>
         <div class="two-col">
           <div class="panel">
@@ -367,5 +462,44 @@
   </footer>
 
   <a class="float-wa" href="https://wa.me/5527998784657?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20%C3%81guia%203D." target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp">WhatsApp</a>
+  <script>
+  (function(){
+    var WA="https://wa.me/5527998784657?text=";
+    var sug={Presente:{cor:"Rosa",hex:"#e84393",estilo:"Alegre"},"Casa e decoração":{cor:"Dourado",hex:"#c9a227",estilo:"Elegante"},Negócio:{cor:"Preto",hex:"#17181c",estilo:"Moderno"},Evento:{cor:"Roxo",hex:"#7c3aed",estilo:"Alegre"}};
+    var st={produto:"Letreiro com nome",nome:"",cor:"Azul",hex:"#2f7df6",tamanho:"M",ocasiao:"Presente",estilo:"Moderno"};
+    var nome=document.getElementById("b-nome"),wa=document.getElementById("b-wa"),
+      pvNome=document.getElementById("pv-nome"),pvProd=document.getElementById("pv-prod"),
+      pvMeta=document.getElementById("pv-meta"),corNome=document.getElementById("b-cor-nome"),
+      nota=document.getElementById("b-nota");
+    function render(){
+      var n=nome.value.trim();
+      pvNome.textContent=n||"Seu nome aqui";
+      pvNome.style.color=st.hex;
+      pvNome.style.opacity=n?"1":".45";
+      pvNome.style.textShadow=st.hex==="#ffffff"?"0 1px 0 rgba(0,0,0,.3)":"none";
+      pvProd.textContent=st.produto;
+      pvMeta.textContent="Cor "+st.cor+" · Tamanho "+st.tamanho+" · "+st.ocasiao+" · "+st.estilo;
+      corNome.textContent=st.cor;
+      var linhas=["Olá! Quero montar uma peça na Águia 3D.","Produto: "+st.produto,"Nome/texto: "+(n||"(a definir)"),"Cor: "+st.cor,"Tamanho: "+st.tamanho,"Ocasião: "+st.ocasiao,"Estilo: "+st.estilo];
+      wa.href=WA+encodeURIComponent(linhas.join("\n"));
+    }
+    function pick(sel,fn){var els=document.querySelectorAll(sel);els.forEach(function(el){el.addEventListener("click",function(){els.forEach(function(x){x.classList.remove("active")});el.classList.add("active");fn(el);render();});});}
+    pick("#b-prod .pill",function(el){st.produto=el.getAttribute("data-prod");});
+    pick("#b-tam .pill",function(el){st.tamanho=el.getAttribute("data-tam");});
+    pick("#b-cor .swatch",function(el){st.cor=el.getAttribute("data-cor");st.hex=el.getAttribute("data-hex");});
+    nome.addEventListener("input",render);
+    document.getElementById("b-ocasiao").addEventListener("change",function(e){st.ocasiao=e.target.value;render();});
+    document.getElementById("b-estilo").addEventListener("change",function(e){st.estilo=e.target.value;render();});
+    document.getElementById("b-sugerir").addEventListener("click",function(){
+      var s=sug[st.ocasiao]||{cor:"Azul",hex:"#2f7df6",estilo:"Moderno"};
+      st.cor=s.cor;st.hex=s.hex;st.estilo=s.estilo;
+      document.querySelectorAll("#b-cor .swatch").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-cor")===s.cor);});
+      document.getElementById("b-estilo").value=s.estilo;
+      nota.textContent="Sugestão aplicada para "+st.ocasiao+": cor "+s.cor+" + estilo "+s.estilo+".";
+      render();
+    });
+    render();
+  })();
+  </script>
 </body>
 </html>
